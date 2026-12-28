@@ -6,23 +6,23 @@ export class BoardSocketClient {
   constructor() {
     this.socket = null;
   }
-
-  connect(onConnect, onPresence, onDisconnect) {
+  connect(handlers) {
     this.socket = io(BACKEND_URL, { transports: ['websocket', 'polling'] });
-    this.socket.on('connect', onConnect);
-    this.socket.on('board:presence', onPresence);
-    this.socket.on('disconnect', onDisconnect);
+    this.socket.on('connect', handlers.onConnect);
+    this.socket.on('disconnect', handlers.onDisconnect);
+    this.socket.on('connect_error', handlers.onError);
+    this.socket.on('board:presence', handlers.onPresence);
+    this.socket.on('card:created', handlers.onCardCreated);
+    this.socket.on('card:moved', handlers.onCardMoved);
+    this.socket.on('card:deleted', handlers.onCardDeleted);
   }
-
-  joinBoard(boardId, callback) {
+  emit(eventName, payload, callback) {
     if (!this.socket) return;
-    this.socket.emit('board:join', { boardId }, callback);
+    this.socket.emit(eventName, payload, callback);
   }
-
   disconnect() {
-    if (this.socket) {
-      this.socket.disconnect();
-      this.socket = null;
-    }
+    if (!this.socket) return;
+    this.socket.disconnect();
+    this.socket = null;
   }
 }
