@@ -1,12 +1,14 @@
 import { Dependencies } from '@nestjs/common';
 import { SubscribeMessage, WebSocketGateway } from '@nestjs/websockets';
 import { BoardsService } from './boards.service';
+import { CorsConfig } from '../config/cors.config';
 
 @WebSocketGateway({
   cors: {
-    origin: '*',
+    origin: CorsConfig.getAllowedOrigins(),
   },
 })
+
 @Dependencies(BoardsService)
 export class BoardsGateway {
   constructor(boardsService) {
