@@ -13,9 +13,14 @@ describe('AppController', () => {
   });
 
   describe('getHello', () => {
-    it('should return "Hello World!"', () => {
+    it('should return API health status JSON', () => {
       const appController = app.get(AppController);
-      expect(appController.getHello()).toBe('Hello World!');
+      expect(appController.getHello()).toEqual({
+        status: 'ok',
+        service: 'realtime-kanban-api',
+        transport: 'socket.io',
+        frontend: 'https://realtime-kanban-iota.vercel.app',
+      });
     });
   });
 });
